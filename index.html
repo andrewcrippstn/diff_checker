@@ -868,29 +868,61 @@
                 return (matched / maxLen) >= threshold;
             }
 
+            // A space that matched between two changes can be the "wrong"
+            // space (e.g. "Company approved" -> "Company-approved"). So first
+            // try the whole stretch, spaces included, as one character diff.
+            // If the two sides are not similar enough, fall back to refining
+            // each change on its own.
             function refineDiff(diff, threshold, maxD) {
                 const refined = [];
+                const isChange = (k) => k < diff.length && diff[k].type !== 'unchanged';
+                // Unchanged whitespace with a change straight after it
+                const isBridge = (k) => k < diff.length && diff[k].type === 'unchanged' &&
+                    diff[k].value.trim() === '' && isChange(k + 1);
+
+                function collect(from, to) {
+                    let removedText = '';
+                    let addedText = '';
+                    for (let k = from; k < to; k++) {
+                        if (diff[k].type !== 'added') removedText += diff[k].value;
+                        if (diff[k].type !== 'removed') addedText += diff[k].value;
+                    }
+                    return { removedText, addedText };
+                }
+
+                function charRefine(t) {
+                    if (!t.removedText || !t.addedText ||
+                        !isSimilar(t.removedText, t.addedText, threshold)) return false;
+                    const charDiff = computeDiff(t.removedText.split(''), t.addedText.split(''), maxD);
+                    refined.push(...mergeConsecutive(charDiff));
+                    return true;
+                }
+
                 let i = 0;
+                let noBridgeUntil = 0;
                 while (i < diff.length) {
                     if (diff[i].type === 'unchanged') {
                         refined.push(diff[i]);
                         i++;
                         continue;
                     }
-                    let removedText = '';
-                    let addedText = '';
                     let j = i;
-                    while (j < diff.length && diff[j].type !== 'unchanged') {
-                        if (diff[j].type === 'removed') removedText += diff[j].value;
-                        else if (diff[j].type === 'added') addedText += diff[j].value;
-                        j++;
+                    while (isChange(j)) j++;
+
+                    if (i >= noBridgeUntil && isBridge(j)) {
+                        let end = j;
+                        while (isChange(end) || isBridge(end)) end++;
+                        if (charRefine(collect(i, end))) {
+                            i = end;
+                            continue;
+                        }
+                        noBridgeUntil = end;
                     }
-                    if (removedText && addedText && isSimilar(removedText, addedText, threshold)) {
-                        const charDiff = computeDiff(removedText.split(''), addedText.split(''), maxD);
-                        refined.push(...mergeConsecutive(charDiff));
-                    } else {
-                        if (removedText) refined.push({ type: 'removed', value: removedText });
-                        if (addedText) refined.push({ type: 'added', value: addedText });
+
+                    const t = collect(i, j);
+                    if (!charRefine(t)) {
+                        if (t.removedText) refined.push({ type: 'removed', value: t.removedText });
+                        if (t.addedText) refined.push({ type: 'added', value: t.addedText });
                     }
                     i = j;
                 }
@@ -1270,6 +1302,12 @@
         // ------------------------------------------------------------------
         // Compare
         // ------------------------------------------------------------------
+        // Words, whitespace runs and single punctuation marks are separate
+        // tokens, so "provide:" -> ":" keeps the colon unchanged.
+        function tokenize(text) {
+            return text.split(/(\s+|[^\p{L}\p{M}\p{N}\s])/u).filter(Boolean);
+        }
+
         function compareDiff() {
             const text1 = document.getElementById('text1').value;
             const text2 = document.getElementById('text2').value;
@@ -1279,8 +1317,8 @@
                 return;
             }
 
-            const words1 = text1.split(/(\s+)/);
-            const words2 = text2.split(/(\s+)/);
+            const words1 = tokenize(text1);
+            const words2 = tokenize(text2);
 
             document.getElementById('results').classList.remove('visible');
             showLoading();
