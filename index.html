@@ -22,11 +22,18 @@
             --gutter-bg: #f0f0f0;
             --border: #e0e0e0;
             --accent: #333;
+            --gutter-fg: var(--color-text-muted);
+            --gutter-bg: var(--color-hover);
+            --border: var(--color-border);
+            --accent: var(--color-accent);
+            --color-bg: #f5f5f5; --color-surface: #ffffff; --color-text: #333333; --color-text-muted: #666666;
+            --color-border: #e0e0e0; --color-accent: #333333; --color-on-accent: #ffffff; --color-hover: #f0f0f0;
+            --radius: 8px; --shadow: 0 2px 10px rgb(0 0 0 / .1); --font: 'Segoe UI', Tahoma, sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f5f5;
+            font-family: var(--font);
+            background: var(--color-hover);
             min-height: 100vh;
             padding: 20px;
         }
@@ -34,16 +41,16 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: var(--color-surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             overflow: hidden;
             border: 1px solid var(--border);
         }
 
         header {
-            background: white;
-            color: #333;
+            background: var(--color-surface);
+            color: var(--color-text);
             padding: 30px;
             text-align: center;
             border-bottom: 2px solid var(--border);
@@ -52,11 +59,11 @@
         h1 {
             font-size: 2em;
             margin-bottom: 10px;
-            color: #333;
+            color: var(--color-text);
         }
 
         header p {
-            color: #666;
+            color: var(--color-text-muted);
         }
 
         .input-section {
@@ -74,7 +81,7 @@
         label {
             font-weight: 600;
             margin-bottom: 10px;
-            color: #333;
+            color: var(--color-text);
             font-size: 1.1em;
         }
 
@@ -82,8 +89,8 @@
             width: 100%;
             height: 200px;
             padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
             font-family: 'Courier New', monospace;
             font-size: 14px;
             resize: vertical;
@@ -92,7 +99,7 @@
 
         textarea:focus {
             outline: none;
-            border-color: #999;
+            border-color: var(--color-border);
         }
 
         .button-section {
@@ -106,12 +113,12 @@
 
         button {
             background: var(--accent);
-            color: white;
+            color: var(--color-on-accent);
             border: none;
             padding: 15px 40px;
             font-size: 16px;
             font-weight: 600;
-            border-radius: 8px;
+            border-radius: var(--radius);
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
@@ -119,7 +126,7 @@
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-            background: #555;
+            background: var(--color-accent); filter: brightness(1.12);
         }
 
         button:active {
@@ -127,21 +134,21 @@
         }
 
         button.secondary {
-            background: white;
+            background: var(--color-surface);
             color: var(--accent);
-            border: 2px solid #ddd;
+            border: 2px solid var(--color-border);
             padding: 13px 24px;
         }
 
         button.secondary:hover {
-            background: #f5f5f5;
+            background: var(--color-hover);
             box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
 
         .results {
             padding: 30px;
-            background: white;
-            border-top: 2px solid #e9ecef;
+            background: var(--color-surface);
+            border-top: 2px solid var(--color-border);
             display: none;
         }
 
@@ -163,44 +170,44 @@
         }
 
         .view-btn {
-            background: white;
-            color: #333;
-            border: 1px solid #ddd;
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
             padding: 10px 20px;
             font-size: 14px;
             font-weight: 600;
-            border-radius: 8px;
+            border-radius: var(--radius);
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .view-btn:hover {
-            background: #f5f5f5;
+            background: var(--color-hover);
             transform: none;
             box-shadow: none;
         }
 
         .view-btn.active {
             background: var(--accent);
-            color: white;
+            color: var(--color-on-accent);
             border-color: var(--accent);
         }
 
         .export-btn {
-            background: white;
-            color: #155724;
-            border: 1px solid #a3cfa8;
+            background: var(--color-surface);
+            color: var(--added-fg);
+            border: 1px solid var(--added-underline);
             padding: 10px 20px;
             font-size: 14px;
             font-weight: 600;
-            border-radius: 8px;
+            border-radius: var(--radius);
             cursor: pointer;
             transition: all 0.2s;
             margin-left: auto;
         }
 
         .export-btn:hover {
-            background: #d4edda;
+            background: var(--added-bg);
             transform: none;
             box-shadow: none;
         }
@@ -216,7 +223,7 @@
             justify-content: center;
             gap: 12px;
             padding: 20px;
-            color: #333;
+            color: var(--color-text);
             font-family: 'Courier New', monospace;
             font-size: 1em;
         }
@@ -228,8 +235,8 @@
         .spinner {
             width: 20px;
             height: 20px;
-            border: 3px solid #ddd;
-            border-top-color: #333;
+            border: 3px solid var(--color-border);
+            border-top-color: var(--color-accent);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
@@ -239,15 +246,15 @@
         }
 
         .diff-unified {
-            background: #fafafa;
-            border-radius: 8px;
+            background: var(--color-bg);
+            border-radius: var(--radius);
             padding: 20px;
             border: 1px solid var(--border);
         }
 
         .diff-unified h3 {
             margin-bottom: 15px;
-            color: #333;
+            color: var(--color-text);
             font-size: 1.2em;
         }
 
@@ -258,8 +265,8 @@
         }
 
         .side-panel {
-            background: #fafafa;
-            border-radius: 8px;
+            background: var(--color-bg);
+            border-radius: var(--radius);
             padding: 20px;
             border: 1px solid var(--border);
             flex: 1;
@@ -269,7 +276,7 @@
 
         .side-panel h3 {
             margin-bottom: 15px;
-            color: #333;
+            color: var(--color-text);
             font-size: 1.2em;
         }
 
@@ -287,7 +294,7 @@
         }
 
         .text-segment.highlight {
-            background-color: #ffffcc;
+            background-color: var(--color-selected);
         }
 
         .seg-row {
@@ -338,19 +345,19 @@
         }
 
         .ws-marker {
-            color: #b0b0b0;
+            color: var(--color-text-muted);
             font-style: italic;
             text-decoration: none !important;
             display: inline-block;
             padding: 0 1px;
         }
-        .added .ws-marker { color: #2d6a3f; }
-        .removed .ws-marker { color: #8b1e2d; }
+        .added .ws-marker { color: var(--added-fg); }
+        .removed .ws-marker { color: var(--removed-fg); }
 
         .collapsed {
-            color: #777;
-            background: #eef0f2;
-            border: 1px dashed #c8cdd2;
+            color: var(--color-text-muted);
+            background: var(--color-hover);
+            border: 1px dashed var(--color-border);
             padding: 1px 8px;
             border-radius: 10px;
             font-style: italic;
@@ -367,9 +374,9 @@
         }
 
         .stat-box {
-            background: #fafafa;
+            background: var(--color-bg);
             padding: 20px;
-            border-radius: 8px;
+            border-radius: var(--radius);
             text-align: center;
             flex: 1;
             min-width: 140px;
@@ -379,11 +386,11 @@
         .stat-number {
             font-size: 2em;
             font-weight: bold;
-            color: #333;
+            color: var(--color-text);
         }
 
         .stat-label {
-            color: #666;
+            color: var(--color-text-muted);
             margin-top: 5px;
             font-size: 0.9em;
         }
@@ -393,10 +400,10 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: #333;
-            color: white;
+            background: var(--color-accent);
+            color: var(--color-on-accent);
             padding: 12px 20px;
-            border-radius: 8px;
+            border-radius: var(--radius);
             font-size: 14px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.2);
             opacity: 0;
@@ -411,19 +418,19 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        .toast.error { background: #721c24; }
-        .toast.success { background: #155724; }
+        .toast.error { background: var(--removed-fg); }
+        .toast.success { background: var(--added-fg); }
 
         .hint {
             text-align: center;
-            color: #888;
+            color: var(--color-text-muted);
             font-size: 12px;
             padding: 0 30px 20px;
         }
 
         kbd {
-            background: #eee;
-            border: 1px solid #ccc;
+            background: var(--color-hover);
+            border: 1px solid var(--color-border);
             border-bottom-width: 2px;
             border-radius: 4px;
             padding: 1px 6px;
@@ -433,8 +440,8 @@
 
         /* ---------------- History panel ---------------- */
         .history {
-            border-top: 2px solid #e9ecef;
-            background: #fbfbfb;
+            border-top: 2px solid var(--color-border);
+            background: var(--color-bg);
         }
 
         .history-header {
@@ -448,14 +455,14 @@
         }
 
         .history-header:hover {
-            background: #f3f4f6;
+            background: var(--color-hover);
         }
 
         .history-header .chevron {
             display: inline-block;
             transition: transform 0.2s;
             font-size: 12px;
-            color: #666;
+            color: var(--color-text-muted);
         }
 
         .history.expanded .history-header .chevron {
@@ -464,13 +471,13 @@
 
         .history-title {
             font-weight: 600;
-            color: #333;
+            color: var(--color-text);
             font-size: 1em;
         }
 
         .history-count {
-            background: #e0e0e0;
-            color: #333;
+            background: var(--color-hover);
+            color: var(--color-text);
             font-size: 12px;
             font-weight: 700;
             padding: 2px 8px;
@@ -480,8 +487,8 @@
         .history-clear {
             margin-left: auto;
             background: transparent;
-            color: #b02a37;
-            border: 1px solid #f1aeb5;
+            color: var(--color-danger);
+            border: 1px solid var(--removed-underline);
             padding: 6px 12px;
             font-size: 12px;
             font-weight: 600;
@@ -491,7 +498,7 @@
         }
 
         .history-clear:hover {
-            background: #f8d7da;
+            background: var(--removed-bg);
             transform: none;
             box-shadow: none;
         }
@@ -511,7 +518,7 @@
         }
 
         .history-empty {
-            color: #888;
+            color: var(--color-text-muted);
             font-style: italic;
             font-size: 14px;
             padding: 6px 0 10px;
@@ -530,15 +537,15 @@
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
-            background: white;
+            background: var(--color-surface);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             cursor: pointer;
             transition: border-color 0.15s, box-shadow 0.15s;
         }
 
         .history-item:hover {
-            border-color: #bbb;
+            border-color: var(--color-border);
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
@@ -555,7 +562,7 @@
         .history-item .preview {
             font-family: 'Courier New', monospace;
             font-size: 12px;
-            color: #333;
+            color: var(--color-text);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -563,13 +570,13 @@
         }
 
         .history-item .preview .arrow {
-            color: #888;
+            color: var(--color-text-muted);
             margin: 0 6px;
         }
 
         .history-item .submeta {
             font-size: 11px;
-            color: #777;
+            color: var(--color-text-muted);
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
@@ -581,8 +588,8 @@
             gap: 3px;
         }
 
-        .history-item .submeta .add { color: #155724; font-weight: 600; }
-        .history-item .submeta .del { color: #721c24; font-weight: 600; }
+        .history-item .submeta .add { color: var(--added-fg); font-weight: 600; }
+        .history-item .submeta .del { color: var(--removed-fg); font-weight: 600; }
 
         .history-item .actions {
             display: flex;
@@ -592,7 +599,7 @@
 
         .history-item .actions button {
             background: transparent;
-            color: #888;
+            color: var(--color-text-muted);
             border: none;
             padding: 4px 8px;
             font-size: 14px;
@@ -605,15 +612,15 @@
         }
 
         .history-item .actions button:hover {
-            background: #f0f0f0;
-            color: #333;
+            background: var(--color-hover);
+            color: var(--color-text);
             transform: none;
             box-shadow: none;
         }
 
         .history-item .actions button.delete:hover {
-            background: #f8d7da;
-            color: #721c24;
+            background: var(--removed-bg);
+            color: var(--removed-fg);
         }
 
         @media (max-width: 768px) {
@@ -631,6 +638,74 @@
                 padding-right: 16px;
             }
         }
+        /* ---------------- App bar, footer, settings, changelog ---------------- */
+        [hidden] { display: none !important; }
+        header { position: relative; }
+        button.settings-open { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; font-size: 22px; line-height: 1; }
+        button.settings-open.dot::before { position: absolute; top: 3px; right: 3px; margin: 0; }
+        .settings-open, .btn { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); padding: 8px 14px; font-size: 14px; border-radius: var(--radius); }
+        button.settings-open:hover, .btn:hover { background: var(--color-hover); transform: none; box-shadow: none; }
+        .btn.danger { color: var(--color-danger); border-color: var(--color-danger); }
+        .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--color-accent); outline: 2px solid var(--color-surface); }
+        .build { padding: 10px 16px; text-align: center; font-size: 12px; color: var(--color-text-muted); border-top: 1px solid var(--color-border); }
+        :focus-visible { outline: 2px solid var(--color-focus) !important; outline-offset: 2px; }
+        select, input[type=text], input[type=search], input[type=number] { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 6px; padding: 7px 9px; font: inherit; max-width: 100%; }
+        .settings { margin: auto; width: min(920px, 94vw); height: min(680px, 90dvh); max-height: 90dvh; padding: 0; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); color: var(--color-text); overflow: hidden; }
+        .settings[open] { display: flex; flex-direction: column; }
+        .settings::backdrop { background: rgb(0 0 0 / .5); }
+        .settings button { font-size: 14px; }
+        .settings-header { display: grid; grid-template-columns: 1fr minmax(0, 320px) auto; grid-template-areas: "title search close"; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--color-border); }
+        .settings-header h2 { grid-area: title; font-size: 1.15rem; }
+        .settings-search { grid-area: search; display: flex; gap: 4px; }
+        .settings-search input { flex: 1; min-width: 0; }
+        #settings-close { grid-area: close; }
+        .settings-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr; }
+        .settings-nav { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-right: 1px solid var(--color-border); overflow: auto; }
+        .settings-nav button { display: flex; justify-content: flex-start; align-items: center; gap: 4px; background: none; color: var(--color-text); padding: 9px 12px; text-align: left; white-space: nowrap; }
+        .settings-nav button:hover, .settings-nav button[aria-current] { background: var(--color-accent-soft); box-shadow: none; transform: none; }
+        .settings-nav button[data-count]::after { content: attr(data-count); opacity: .7; margin-left: auto; padding-left: 6px; }
+        .settings-nav button[data-count="0"] { opacity: .45; }
+        .settings-content { overflow: auto; padding: 16px 20px; min-width: 0; }
+        .settings-content h3 { margin-bottom: 4px; }
+        .setting { padding: 12px; border-radius: 8px; }
+        .setting-label { display: block; font-weight: 600; margin: 0; font-size: 1em; }
+        .setting-help { margin: 3px 0 8px; color: var(--color-text-muted); font-size: 13px; }
+        .setting.is-found, .result[aria-selected="true"] { background: var(--color-selected); outline: 2px solid var(--color-focus); }
+        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .result { padding: 9px 12px; margin: 3px 0; border-radius: 8px; cursor: pointer; }
+        .result small, .result-group { display: block; color: var(--color-text-muted); }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 330px; overflow: auto; padding: 4px; margin-top: 8px; }
+        .settings .card { background: var(--p-bg); color: var(--p-text); border: 1px solid var(--p-border); padding: 8px; text-align: left; border-radius: 10px; font-size: 12px; }
+        .settings .card:hover { background: var(--p-bg); transform: none; }
+        .card[aria-pressed="true"] { outline: 3px solid var(--color-focus); }
+        .card .mini { display: block; background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 6px; padding: 6px; margin-bottom: 6px; font-weight: 400; }
+        .card .mini b { display: inline-block; background: var(--p-accent); color: var(--p-on); border-radius: 4px; padding: 1px 8px; margin-top: 4px; }
+        .card .mini i { display: block; background: var(--p-selected); font-style: normal; padding: 0 3px; }
+        .changelog { padding: 24px 30px; }
+        .changelog details { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 10px 14px; margin-top: 10px; }
+        .changelog summary { cursor: pointer; font-weight: 600; }
+        .changelog li { list-style: none; margin-top: 8px; }
+        .changelog li small { display: block; color: var(--color-text-muted); }
+        .tag { display: inline-block; min-width: 68px; text-align: center; margin-right: 8px; border-radius: 10px; font-size: 12px; background: var(--color-accent-soft); border: 1px solid var(--color-border); }
+        .tag.added { box-shadow: none; } .tag.fixed { background: var(--color-selected); }
+        .btn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+        :root[data-density="compact"] :is(.input-section, .results) { padding: 14px; gap: 10px; }
+        :root[data-density="compact"] .setting { padding: 5px 8px; }
+        :root[data-density="spacious"] :is(.input-section, .results) { padding: 44px; gap: 30px; }
+        :root[data-motion="off"] *, :root[data-motion="reduced"] * { transition: none !important; animation-duration: 0s !important; }
+        :root[data-motion="reduced"] .spinner { animation-duration: 2s !important; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            header { padding-top: 60px; }
+            .settings { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+            .settings-header { grid-template-columns: 1fr auto; grid-template-areas: "title close" "search search"; }
+            .settings-search input { font-size: 16px; min-height: 44px; }
+            .settings-body { display: flex; flex-direction: column; }
+            .settings-nav { flex: none; flex-direction: row; border-right: 0; border-bottom: 1px solid var(--color-border); }
+            .settings-content { flex: 1; min-height: 0; }
+            .changelog { padding: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -638,6 +713,7 @@
         <header>
             <h1>📝 Text Difference Viewer</h1>
             <p>Compare two texts and see the differences highlighted</p>
+            <button type="button" class="settings-open" id="open-settings" aria-haspopup="dialog" aria-label="Settings" title="Settings">⚙</button>
         </header>
 
         <div class="input-section">
@@ -712,7 +788,73 @@
                 <div class="history-list" id="historyList"></div>
             </div>
         </div>
+        <div class="changelog" id="changelogPage" hidden>
+            <div class="row"><button type="button" class="btn" id="changelog-back">← Back</button><h2>Changelog</h2></div>
+            <div class="row" style="margin-top:12px"><span class="row" id="changelog-filters"></span><input type="search" id="changelog-search" placeholder="Search changes" aria-label="Search changes"><button type="button" class="btn" id="changelog-copy">Copy as Markdown</button><button type="button" class="btn" id="changelog-download">Download CHANGELOG.md</button></div>
+            <div id="changelog-list"></div>
+        </div>
+        <footer class="build" id="build" title="Build date and time (local)"></footer>
     </div>
+
+    <dialog id="settings" class="settings" aria-labelledby="settings-title">
+        <div class="settings-header">
+            <h2 id="settings-title">Settings</h2>
+            <div class="settings-search">
+                <input id="settings-query" type="text" role="combobox" autocomplete="off" aria-label="Search settings" aria-controls="settings-results" aria-expanded="false" aria-autocomplete="list" placeholder="Search settings">
+                <button type="button" class="btn" id="settings-clear" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <button type="button" class="btn" id="settings-close" aria-label="Close settings">&times;</button>
+        </div>
+        <div class="settings-body">
+            <nav class="settings-nav" aria-label="Settings categories">
+                <button type="button" data-category="general" aria-current="page">General</button>
+                <button type="button" data-category="appearance">Appearance</button>
+                <button type="button" data-category="data">Data</button>
+                <button type="button" data-category="about">About</button>
+            </nav>
+            <div class="settings-content">
+                <p id="settings-status" role="status"></p>
+                <div id="settings-results" role="listbox" aria-label="Matching settings" hidden></div>
+                <section data-panel="general">
+                    <h3>General</h3><p class="setting-help">How comparisons are shown. Changes save immediately.</p>
+                    <div class="setting" data-setting data-keywords="startup default result"><label class="setting-label" for="s-view">Default view</label><p class="setting-help">The view shown after comparing.</p>
+                        <select id="s-view" data-pref="view"><option value="inline">Inline</option><option value="changes">Changes Only</option><option value="original">Original (Removed)</option><option value="modified">Modified (Added)</option><option value="sidebyside">Side by Side</option></select></div>
+                    <div class="setting" data-setting data-keywords="collapse surrounding"><label class="setting-label" for="s-context">Changes Only context</label><p class="setting-help">Unchanged segments kept each side of a change.</p>
+                        <select id="s-context" data-pref="context"><option>3</option><option>6</option><option>12</option><option>24</option></select></div>
+                </section>
+                <section data-panel="appearance" hidden>
+                    <h3>Appearance</h3><p class="setting-help">Theme and layout. Changes apply and save immediately.</p>
+                    <div class="setting" data-setting data-keywords="dark night light system"><label class="setting-label" for="s-mode">Colour mode</label><p class="setting-help">Follow the device or choose a fixed mode.</p>
+                        <select id="s-mode" data-pref="mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+                    <div class="setting" data-setting data-keywords="colours palette skin"><label class="setting-label" for="theme-query">Theme</label><p class="setting-help" id="theme-count"></p>
+                        <div class="row"><input type="search" id="theme-query" placeholder="Search themes"><select id="theme-family" aria-label="Theme category"></select><select id="theme-sort" aria-label="Theme order"><option value="curated">Curated order</option><option value="name">By name</option></select></div>
+                        <div class="gallery" id="gallery"></div></div>
+                    <div class="setting" data-setting data-keywords="highlight links buttons colour"><label class="setting-label" for="s-accent">Accent colour</label><p class="setting-help">Overrides the theme accent.</p>
+                        <div class="row"><select id="accent-preset" aria-label="Accent preset"></select><input type="color" id="s-accent" aria-label="Custom accent"><button type="button" class="btn" id="accent-reset">Use theme accent</button></div></div>
+                    <details class="setting" data-setting data-keywords="create save duplicate rename delete import export json"><summary class="setting-label">Custom theme builder</summary><p class="setting-help">Edit colours to preview them, then save as your own theme.</p>
+                        <div class="row"><label>Name <input type="text" id="c-name" maxlength="40"></label><label>Base <select id="c-mode"><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+                        <div class="row" id="c-colours"></div><p class="setting-help" id="c-warn" role="status"></p>
+                        <div class="row"><button type="button" class="btn" data-custom="new">Save as new</button><button type="button" class="btn" data-custom="update">Save / rename</button><button type="button" class="btn" data-custom="duplicate">Duplicate</button><button type="button" class="btn" data-custom="revert">Revert</button><button type="button" class="btn danger" data-custom="delete">Delete</button><button type="button" class="btn" data-custom="export">Export JSON</button><label class="btn">Import JSON <input type="file" id="c-import" accept=".json"></label></div></details>
+                    <div class="setting" data-setting><label class="setting-label" for="s-density">Density</label><select id="s-density" data-pref="density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="spacious">Spacious</option></select></div>
+                    <div class="setting" data-setting data-keywords="rounded radius"><label class="setting-label" for="s-radius">Corners</label><select id="s-radius" data-pref="radius"><option value="0px">Sharp</option><option value="4px">Subtle</option><option value="8px">Rounded</option><option value="18px">Pill</option></select></div>
+                    <div class="setting" data-setting data-keywords="typography"><label class="setting-label" for="s-font">Font</label><select id="s-font" data-pref="font"><option value="system">System</option><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select></div>
+                    <div class="setting" data-setting data-keywords="font size zoom larger"><label class="setting-label" for="s-size">Text size</label><select id="s-size" data-pref="size"><option value="0.9">Small</option><option value="1">Default</option><option value="1.12">Large</option><option value="1.25">Extra large</option></select></div>
+                    <div class="setting" data-setting data-keywords="animation"><label class="setting-label" for="s-motion">Motion</label><select id="s-motion" data-pref="motion"><option value="system">System</option><option value="reduced">Reduced</option><option value="off">Off</option></select></div>
+                    <div class="setting" data-setting><label class="setting-label" for="s-shadow">Shadows</label><select id="s-shadow" data-pref="shadow"><option value="none">None</option><option value="0 2px 10px rgb(0 0 0 / .1)">Standard</option><option value="0 8px 30px rgb(0 0 0 / .3)">Strong</option></select></div>
+                    <div class="setting" data-setting data-keywords="defaults restore"><span class="setting-label">Reset appearance</span><p class="setting-help">Custom themes are kept.</p><button type="button" class="btn" id="look-reset">Reset to default</button></div>
+                </section>
+                <section data-panel="data" hidden>
+                    <h3>Data</h3><p class="setting-help">Comparison history is stored in this browser.</p>
+                    <div class="setting" data-setting data-keywords="backup download json"><span class="setting-label">Export history</span><p class="setting-help">Download saved comparisons as a JSON file.</p><button type="button" class="btn" id="history-export">Export</button></div>
+                    <div class="setting" data-setting data-keywords="delete remove"><span class="setting-label">Clear history</span><p class="setting-help">Permanently deletes all saved comparisons.</p><button type="button" class="btn danger" id="history-wipe">Clear all</button></div>
+                </section>
+                <section data-panel="about" hidden>
+                    <h3>About</h3><p class="setting-help">Text Difference Viewer</p>
+                    <div class="setting" data-setting data-keywords="version release notes new"><span class="setting-label" id="changelog-label">Changelog</span><p class="setting-help"><span id="app-version"></span></p><button type="button" class="btn" id="changelog-open">What’s new</button></div>
+                </section>
+            </div>
+        </div>
+    </dialog>
 
     <div class="toast" id="toast"></div>
 
@@ -1325,11 +1467,11 @@
 
             const finishCompare = () => {
                 hideLoading();
-                currentView = 'inline';
+                currentView = window.defaultView ? window.defaultView() : 'inline';
                 updateDisplay();
                 document.getElementById('results').classList.add('visible');
                 document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
-                document.querySelector('[data-view="inline"]').classList.add('active');
+                document.querySelector(`[data-view="${currentView}"]`).classList.add('active');
                 addHistoryEntry(text1, text2, currentDiff);
             };
 
@@ -1770,6 +1912,364 @@
             if (diffWorker) diffWorker.terminate();
             if (workerUrl) URL.revokeObjectURL(workerUrl);
         });
+    </script>
+    <script>
+    /* CHANGELOG:START */
+    const APP_VERSION = "1.1.0";
+    const CHANGELOG = [
+        { v: "1.1.0", date: "2026-12-03", changes: [
+            { t: "fixed", text: "Hyphen replacing a space no longer strikes out words", cause: "The wrong space was matched between two changes" },
+            { t: "fixed", text: "Removing a word before punctuation keeps the punctuation", cause: "Punctuation was treated as part of the neighbouring word" },
+            { t: "added", text: "Settings window with search, themes and custom theme builder" },
+            { t: "added", text: "Changelog page in Settings > About" },
+            { t: "added", text: "Build date and time shown in the footer" }
+        ]}
+    ];
+    /* CHANGELOG:END */
+
+    (() => {
+        const $ = (s) => document.querySelector(s);
+        const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+        const memory = {};
+        const store = {
+            get(k) { try { return localStorage.getItem(k) ?? memory[k] ?? null; } catch { return memory[k] ?? null; } },
+            set(k, v) { memory[k] = v; try { localStorage.setItem(k, v); } catch {} }
+        };
+        const download = (name, text) => {
+            const a = el('a', { href: URL.createObjectURL(new Blob([text])), download: name });
+            a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        };
+
+        // ---------- colour helpers ----------
+        const hex = (h, s, l) => {
+            const f = (n) => { const k = (n + h / 30) % 12, a = s / 100 * Math.min(l / 100, 1 - l / 100);
+                return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+            return '#' + f(0) + f(8) + f(4);
+        };
+        const lum = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)
+            .map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+            .reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+        const contrast = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+        const on = (c) => contrast(c, '#ffffff') >= contrast(c, '#000000') ? '#ffffff' : '#000000';
+        const mix = (a, b, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - p) + parseInt(b.slice(i, i + 2), 16) * p).toString(16).padStart(2, '0')).join('');
+
+        // ---------- theme registry: family|mode|name:hue,saturation,accentHue,accentSat ----------
+        const SPEC = `
+Neutral|light|Classic Light:0,0,0,0;Soft Grey:220,8,215,25;Paper:45,20,25,45;Warm Paper:36,40,18,60;Platinum:210,6,200,18;Minimal:0,0,220,70;Monochrome:0,0,0,2
+Neutral|dark|Classic Dark:0,0,210,60;Graphite:220,6,200,35;Slate:215,20,205,60;Charcoal:30,4,35,50;Midnight:230,35,225,80
+Professional|light|Office Blue:210,35,212,80;Steel:205,18,205,40
+Professional|dark|Corporate Navy:218,50,210,70
+Blue|light|Ocean Blue:202,55,205,85;Arctic:195,45,200,70;Ice:188,50,195,75;Sky:205,75,207,90;Azure:212,70,214,90;Denim:216,35,218,50;Lagoon:182,50,184,75;Glacier:192,30,198,50
+Blue|dark|Deep Ocean:208,60,190,75;Cobalt:222,60,218,90;Sapphire:228,55,222,85;Pacific:198,55,185,70;Blue Steel:210,22,208,45;Electric Blue:235,45,205,100;Midnight Blue:232,50,215,85
+Purple and Pink|light|Lavender:255,45,258,55;Soft Lilac:280,35,282,40;Orchid:300,40,302,55;Rose:345,55,343,65;Blush:355,60,350,55;Dusty Pink:340,25,338,35
+Purple and Pink|dark|Violet:265,35,265,80;Royal Purple:270,50,275,75;Amethyst:278,30,280,60;Plum:310,30,315,50;Grape:260,40,290,60;Magenta:320,30,318,85;Raspberry:338,35,338,75;Neon Violet:270,60,285,100;Cosmic:250,45,310,80
+Green|light|Sage:100,18,110,25;Mint:155,50,160,60;Seafoam:165,40,168,55;Fern:115,30,120,45;Eucalyptus:150,18,165,35;Celadon:130,25,145,35;Tropical:160,55,172,85
+Green|dark|Forest:130,28,125,45;Deep Forest:145,35,95,45;Emerald:155,40,152,70;Jade:165,35,162,60;Moss:85,22,80,45;Olive:65,22,60,55;Pine:170,35,150,45;Aurora Green:190,35,140,80
+Warm|light|Sand:40,45,32,60;Desert:32,40,20,60;Terracotta:18,40,14,60;Honey:45,70,38,90;Sunrise:30,75,12,80;Coral:12,65,8,75;Peach:25,75,18,70;Apricot:30,70,28,85
+Warm|dark|Clay:15,22,20,50;Copper:22,30,25,65;Bronze:35,30,38,60;Amber:38,35,42,95;Sunset:340,30,22,90;Autumn:25,35,32,75;Coffee:25,25,30,45;Mocha:20,18,25,35;Cocoa:12,22,18,40;Burgundy:345,40,350,55;Wine:330,35,345,50;Crimson:355,35,355,75
+High Contrast|light|High Contrast Light:0,0,240,100
+High Contrast|dark|High Contrast Dark:0,0,55,100
+Retro and Terminal|dark|Neon:260,25,160,100;Cyberpunk:255,40,55,100;Synthwave:265,45,320,95;Matrix:120,40,120,100;Terminal:120,8,110,70;Retro Green:100,30,95,75;Retro Amber:35,40,40,100;Arcade:240,40,0,90;Nord-style:220,18,193,45;Dracula-inspired:232,15,265,85;Gruvbox-inspired:30,8,42,80;Tokyo Night-inspired:235,22,220,85;Monokai-inspired:70,8,338,85
+Retro and Terminal|light|Solarized-style Light:44,80,205,70
+Retro and Terminal|dark|Solarized-style Dark:192,90,45,100
+Colourful|light|Pastel:260,40,330,55;Candy:320,70,325,80;Rainbow:210,40,275,80`;
+        const BUILTIN = SPEC.trim().split('\n').flatMap(line => {
+            const [family, base, list] = line.split('|');
+            return list.split(';').map(item => {
+                const [name, n] = item.split(':');
+                const [h, s, ah, as] = n.split(',').map(Number);
+                return { id: name.toLowerCase().replace(/\W+/g, '-'), name, family, base, h, s, ah, as };
+            });
+        });
+
+        function palette(t, mode) {
+            if (t.custom) {
+                const c = t.colours, dark = mode === 'dark';
+                if (mode === t.base) return { ...c };
+                // Adjusted variant for the other mode: keep hue family and accent.
+                const to = dark ? '#000000' : '#ffffff';
+                return { bg: mix(c.bg, to, .9), surface: mix(c.surface, to, .86), text: mix(c.text, on(to), .9), muted: mix(c.muted, on(to), .6), border: mix(c.border, to, .7), accent: c.accent };
+            }
+            const d = mode === 'dark', hc = t.family === 'High Contrast', s = t.s;
+            const bg = hc ? (d ? '#000000' : '#ffffff') : hex(t.h, s, d ? 8 : 95);
+            const surface = hc ? bg : hex(t.h, s * .8, d ? 12 : 99.5);
+            let l = d ? 66 : 42, accent = t.id === 'classic-light' ? '#333333' : hex(t.ah, t.as, l);
+            for (let i = 0; i < 40 && contrast(accent, surface) < 4.5; i++) accent = hex(t.ah, t.as, l += d ? 2 : -2);
+            return { bg, surface, accent,
+                text: hc ? on(bg) : hex(t.h, Math.min(s, 20), d ? 92 : 15),
+                muted: hc ? on(bg) : hex(t.h, Math.min(s, 15), d ? 70 : 38),
+                border: hc ? on(bg) : hex(t.h, s * .5, d ? 24 : 86) };
+        }
+
+        // ---------- preferences ----------
+        const DEFAULTS = { themeId: 'classic-light', mode: 'light', accent: null, density: 'comfortable', radius: '8px', font: 'system', size: '1', motion: 'system', shadow: '0 2px 10px rgb(0 0 0 / .1)', view: 'inline', context: '6' };
+        const KEYS = ['bg', 'surface', 'text', 'muted', 'border', 'accent'];
+        const validTheme = (t) => t && typeof t.name === 'string' && ['light', 'dark'].includes(t.base) && t.colours && KEYS.every(k => /^#[0-9a-f]{6}$/i.test(t.colours[k]));
+        const read = (k, fallback) => { try { return JSON.parse(store.get(k)) ?? fallback; } catch { return fallback; } };
+        const prefs = { ...DEFAULTS, ...read('diff-settings-v1', {}) };
+        let custom = read('diff-themes-v1', []);
+        custom = Array.isArray(custom) ? custom.filter(validTheme) : [];
+        const themes = () => BUILTIN.concat(custom);
+        const current = () => themes().find(t => t.id === prefs.themeId) || BUILTIN[0];
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        const mode = () => prefs.mode === 'system' ? (media.matches ? 'dark' : 'light') : prefs.mode;
+        const FONTS = { system: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", sans: 'Arial, Helvetica, sans-serif', serif: 'Georgia, serif', mono: "'Courier New', monospace" };
+
+        function paint(p, m) {
+            const d = m === 'dark', accent = prefs.accent || p.accent, r = document.documentElement;
+            const vars = { bg: p.bg, surface: p.surface, text: p.text, 'text-muted': p.muted, border: p.border, accent, 'on-accent': on(accent),
+                'accent-soft': mix(p.surface, accent, .14), hover: mix(p.surface, p.text, .07), selected: mix(p.surface, accent, .22), focus: accent,
+                danger: d ? '#ff8f9a' : '#a8202f', success: d ? '#7fe0a0' : '#155724' };
+            for (const [k, v] of Object.entries(vars)) r.style.setProperty('--color-' + k, v);
+            const diff = d ? ['#16402a', '#c6f6d5', '#2f855a', '#4c1d24', '#ffd0d5', '#a23b48'] : ['#d4edda', '#155724', '#8fc79a', '#f8d7da', '#721c24', '#e8a0a8'];
+            ['added-bg', 'added-fg', 'added-underline', 'removed-bg', 'removed-fg', 'removed-underline'].forEach((k, i) => r.style.setProperty('--' + k, diff[i]));
+            r.style.colorScheme = m;
+        }
+
+        function apply() {
+            const r = document.documentElement;
+            paint(palette(current(), mode()), mode());
+            r.style.setProperty('--radius', prefs.radius);
+            r.style.setProperty('--shadow', prefs.shadow);
+            r.style.setProperty('--font', FONTS[prefs.font] || FONTS.system);
+            document.body.style.zoom = prefs.size;
+            r.dataset.density = prefs.density; r.dataset.motion = prefs.motion;
+            CONFIG.changesContext = Number(prefs.context) || 6;
+            $('#s-accent').value = prefs.accent || palette(current(), mode()).accent;
+        }
+        function save() { store.set('diff-settings-v1', JSON.stringify(prefs)); apply(); }
+
+        // ---------- gallery ----------
+        const families = ['All', 'Light', 'Dark', ...new Set(BUILTIN.map(t => t.family)), 'Custom'];
+        families.forEach(f => $('#theme-family').append(el('option', { textContent: f })));
+        function gallery() {
+            const q = $('#theme-query').value.trim().toLowerCase(), f = $('#theme-family').value;
+            const list = themes().filter(t => t.name.toLowerCase().includes(q) &&
+                (f === 'All' || t.family === f || t.base === f.toLowerCase()));
+            if ($('#theme-sort').value === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+            $('#theme-count').textContent = `${list.length} of ${themes().length} themes, each with light and dark. Selected: ${current().name}.`;
+            $('#gallery').replaceChildren(...list.map(t => {
+                const m = prefs.mode === 'system' ? mode() : prefs.mode, p = palette(t, m);
+                const b = el('button', { type: 'button', className: 'card' });
+                b.dataset.id = t.id;
+                b.setAttribute('aria-pressed', String(t.id === current().id));
+                const v = { bg: p.bg, surface: p.surface, text: p.text, border: p.border, accent: p.accent, on: on(p.accent), selected: mix(p.surface, p.accent, .22) };
+                for (const k in v) b.style.setProperty('--p-' + k, v[k]);
+                const mini = el('span', { className: 'mini', textContent: 'Aa text' });
+                mini.append(el('i', { textContent: 'Selected' }), el('b', { textContent: 'Button' }));
+                b.append(mini, (t.id === current().id ? '✓ ' : '') + t.name);
+                return b;
+            }));
+        }
+        $('#gallery').addEventListener('click', e => {
+            const b = e.target.closest('.card'); if (!b) return;
+            prefs.themeId = b.dataset.id; prefs.accent = null; save(); gallery(); loadBuilder();
+            $(`.card[data-id="${prefs.themeId}"]`)?.focus();
+        });
+        ['theme-query', 'theme-family', 'theme-sort'].forEach(id => $('#' + id).addEventListener('input', gallery));
+
+        // ---------- accent ----------
+        const ACCENTS = 'Blue:#2563eb,Indigo:#4f46e5,Violet:#7c3aed,Purple:#9333ea,Magenta:#c026d3,Pink:#db2777,Rose:#e11d48,Red:#dc2626,Coral:#f0654f,Orange:#ea580c,Amber:#d97706,Gold:#b8860b,Yellow:#eab308,Lime:#65a30d,Green:#16a34a,Emerald:#059669,Teal:#0d9488,Cyan:#0891b2,Sky:#0284c7,Navy:#1e3a8a,Slate:#475569,Graphite:#374151,Brown:#8b5a2b,Copper:#b87333';
+        $('#accent-preset').append(el('option', { value: '', textContent: 'Choose preset…' }), ...ACCENTS.split(',').map(a => { const [n, v] = a.split(':'); return el('option', { value: v, textContent: n }); }));
+        $('#accent-preset').addEventListener('change', e => { if (e.target.value) { prefs.accent = e.target.value; save(); } });
+        $('#s-accent').addEventListener('input', e => { prefs.accent = e.target.value; save(); });
+        $('#accent-reset').addEventListener('click', () => { prefs.accent = null; $('#accent-preset').value = ''; save(); });
+
+        // ---------- custom theme builder ----------
+        const LABELS = ['Background', 'Surface', 'Text', 'Secondary text', 'Border', 'Accent'];
+        KEYS.forEach((k, i) => { const l = el('label', { textContent: LABELS[i] + ' ' }); l.append(el('input', { type: 'color', id: 'c-' + k })); $('#c-colours').append(l); });
+        const draft = () => ({ name: $('#c-name').value.trim() || 'My theme', base: $('#c-mode').value, colours: Object.fromEntries(KEYS.map(k => [k, $('#c-' + k).value])) });
+        function warn() {
+            const c = draft().colours, bad = [];
+            if (contrast(c.text, c.surface) < 4.5) bad.push('text');
+            if (contrast(c.muted, c.surface) < 4.5) bad.push('secondary text');
+            if (contrast(c.accent, c.surface) < 3) bad.push('accent');
+            $('#c-warn').textContent = bad.length ? `⚠ Low contrast: ${bad.join(', ')}. Try ${on(c.surface) === '#000000' ? 'darker' : 'lighter'} colours.` : 'Contrast looks readable.';
+        }
+        function loadBuilder() {
+            const t = current(), p = palette(t, t.base);
+            $('#c-name').value = t.custom ? t.name : t.name + ' copy'; $('#c-mode').value = t.base;
+            KEYS.forEach(k => $('#c-' + k).value = p[k]);
+            document.querySelectorAll('[data-custom="update"],[data-custom="delete"]').forEach(b => b.disabled = !t.custom);
+            warn();
+        }
+        function addTheme(d) {
+            const t = { id: 'custom-' + Date.now() + Math.random().toString(36).slice(2, 6), name: d.name.slice(0, 40), base: d.base, colours: Object.fromEntries(KEYS.map(k => [k, d.colours[k]])), family: 'Custom', custom: true };
+            custom.push(t); prefs.themeId = t.id; prefs.mode = t.base; prefs.accent = null; $('#s-mode').value = t.base;
+        }
+        const persistThemes = () => { store.set('diff-themes-v1', JSON.stringify(custom)); save(); gallery(); loadBuilder(); };
+        ['c-colours', 'c-mode'].forEach(id => $('#' + id).addEventListener('input', () => { const d = draft(); prefs.accent = null; paint(d.colours, d.base); warn(); }));
+        document.querySelectorAll('[data-custom]').forEach(b => b.addEventListener('click', () => {
+            const a = b.dataset.custom, t = current();
+            if (a === 'export') return download('theme.json', JSON.stringify(draft(), null, 2));
+            if (a === 'revert') { apply(); return loadBuilder(); }
+            if (a === 'new') addTheme(draft());
+            if (a === 'duplicate') addTheme({ name: (t.name + ' copy'), base: t.base, colours: palette(t, t.base) });
+            if (a === 'update' && t.custom) Object.assign(t, draft());
+            if (a === 'delete') { if (!t.custom || !confirm(`Delete theme "${t.name}"?`)) return; custom = custom.filter(x => x !== t); prefs.themeId = DEFAULTS.themeId; }
+            persistThemes();
+        }));
+        $('#c-import').addEventListener('change', async e => {
+            try { const d = JSON.parse(await e.target.files[0].text()); if (!validTheme(d)) throw 0; addTheme(d); persistThemes(); $('#c-warn').textContent = 'Theme imported.'; }
+            catch { $('#c-warn').textContent = '⚠ That file is not a valid theme.'; }
+            e.target.value = '';
+        });
+
+        // ---------- simple preferences and data ----------
+        const syncControls = () => document.querySelectorAll('[data-pref]').forEach(c => c.value = prefs[c.dataset.pref]);
+        document.querySelectorAll('[data-pref]').forEach(c => c.addEventListener('change', () => {
+            prefs[c.dataset.pref] = c.value; save(); gallery();
+            if (c.dataset.pref === 'context' && currentDiff.length) renderView(currentView);
+        }));
+        $('#look-reset').addEventListener('click', () => { Object.assign(prefs, DEFAULTS, { view: prefs.view, context: prefs.context }); syncControls(); save(); gallery(); loadBuilder(); });
+        $('#history-export').addEventListener('click', () => download('comparison-history.json', JSON.stringify(history, null, 2)));
+        $('#history-wipe').addEventListener('click', () => clearHistory());
+        media.addEventListener('change', () => { if (prefs.mode === 'system') { apply(); gallery(); } });
+
+        // ---------- settings window and search ----------
+        const dialog = $('#settings'), input = $('#settings-query'), clearBtn = $('#settings-clear'), list = $('#settings-results'), status = $('#settings-status');
+        const content = dialog.querySelector('.settings-content'), tabs = [...dialog.querySelectorAll('[data-category]')], panels = [...dialog.querySelectorAll('[data-panel]')];
+        let category = 'general', results = [], active = 0, searching = false, scroll = 0;
+        const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        function show(id) {
+            category = id;
+            tabs.forEach(t => t.dataset.category === id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+            panels.forEach(p => p.hidden = p.dataset.panel !== id);
+            content.scrollTop = 0;
+        }
+        function index() {
+            const rows = panels.flatMap(p => [...p.querySelectorAll('[data-setting]')].map(row => ({ row, cat: p.dataset.panel,
+                label: row.querySelector('.setting-label').textContent.trim(), help: row.querySelector('.setting-help')?.textContent || '',
+                keys: row.dataset.keywords || '', options: [...row.querySelectorAll('option')].map(o => o.textContent).join(' ') })));
+            const row = $('#theme-query').closest('.setting');
+            return rows.concat(themes().map(t => ({ row, cat: 'appearance', label: t.name, help: 'Theme', keys: '', options: '', theme: t.name })));
+        }
+        function end(restore = true) {
+            input.value = ''; clearBtn.hidden = list.hidden = true; list.replaceChildren(); status.textContent = ''; results = [];
+            input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+            tabs.forEach(t => delete t.dataset.count);
+            if (searching) { searching = false; show(category); if (restore) content.scrollTop = scroll; }
+        }
+        function search() {
+            const words = fold(input.value).split(/\s+/).filter(Boolean);
+            if (!words.length) return end();
+            if (!searching) { scroll = content.scrollTop; searching = true; }
+            clearBtn.hidden = false;
+            const hits = index().map(i => {
+                const cat = tabs.find(t => t.dataset.category === i.cat).textContent;
+                const f = [[i.label, 50], [i.keys, 30], [i.options, 20], [cat, 10], [i.help, 5]].map(([s, w]) => [fold(s), w]);
+                let score = 0;
+                for (const w of words) { const h = f.find(x => x[0].includes(w)); if (!h) return null; score += h[1]; }
+                const phrase = words.join(' ');
+                return { ...i, catName: cat, score: score + (f[0][0] === phrase ? 100 : f[0][0].startsWith(phrase) ? 50 : 0) };
+            }).filter(Boolean).sort((a, b) => b.score - a.score);
+            const groups = new Map();
+            hits.forEach(h => groups.set(h.cat, [...(groups.get(h.cat) || []), h]));
+            results = [...groups.values()].flat();
+            list.replaceChildren(...[...groups.values()].map(items => {
+                const g = el('div'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', items[0].catName);
+                g.append(el('div', { className: 'result-group', textContent: items[0].catName }), ...items.map(i => {
+                    const n = results.indexOf(i), o = el('div', { className: 'result', id: 'result-' + n });
+                    o.setAttribute('role', 'option'); o.dataset.index = n;
+                    const at = i.label.toLowerCase().indexOf(words[0]);
+                    if (at < 0) o.append(i.label); else o.append(i.label.slice(0, at), el('mark', { textContent: i.label.slice(at, at + words[0].length) }), i.label.slice(at + words[0].length));
+                    o.append(el('small', { textContent: i.help }));
+                    return o;
+                }));
+                return g;
+            }));
+            panels.forEach(p => p.hidden = true);
+            tabs.forEach(t => { t.dataset.count = groups.get(t.dataset.category)?.length || 0; t.removeAttribute('aria-current'); });
+            list.hidden = !results.length; input.setAttribute('aria-expanded', String(!!results.length));
+            status.textContent = results.length ? `${results.length} matching setting${results.length > 1 ? 's' : ''}` : `No settings match "${input.value.trim()}". Try another word.`;
+            content.scrollTop = 0; select(0);
+        }
+        function select(i) {
+            if (!results.length) return input.removeAttribute('aria-activedescendant');
+            active = (i + results.length) % results.length;
+            list.querySelectorAll('[role=option]').forEach(o => o.setAttribute('aria-selected', String(+o.dataset.index === active)));
+            input.setAttribute('aria-activedescendant', 'result-' + active);
+            $('#result-' + active).scrollIntoView({ block: 'nearest' });
+        }
+        function jump(i) {
+            if (!i) return;
+            end(false); show(i.cat);
+            if (i.theme) { $('#theme-query').value = i.theme; $('#theme-family').value = 'All'; gallery(); }
+            if (i.row.tagName === 'DETAILS') i.row.open = true;
+            i.row.classList.add('is-found'); setTimeout(() => i.row.classList.remove('is-found'), 2000);
+            (i.row.querySelector('summary, input, select, button')).focus({ preventScroll: true });
+            i.row.scrollIntoView({ block: 'center' });
+        }
+        $('#open-settings').addEventListener('click', () => {
+            gallery(); loadBuilder(); dialog.showModal();
+            if (matchMedia('(pointer: coarse)').matches) tabs.find(t => t.dataset.category === category).focus(); else input.focus();
+        });
+        $('#settings-close').addEventListener('click', () => dialog.close());
+        clearBtn.addEventListener('click', () => { end(); input.focus(); });
+        tabs.forEach(t => t.addEventListener('click', () => { end(false); show(t.dataset.category); }));
+        input.addEventListener('input', search);
+        input.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); select(active + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); select(active - 1); }
+            else if (e.key === 'Enter') { e.preventDefault(); jump(results[active]); }
+            else if (e.key === 'Escape' && input.value) { e.preventDefault(); e.stopPropagation(); end(); }
+        });
+        list.addEventListener('mousedown', e => e.preventDefault());
+        list.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if (o) jump(results[+o.dataset.index]); });
+        dialog.addEventListener('keydown', e => { if (e.key === '/' && !e.target.matches('input, textarea, select')) { e.preventDefault(); input.focus(); } });
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => { end(); apply(); $('#open-settings').focus(); });
+
+        // ---------- changelog page ----------
+        let filter = 'All';
+        const markdown = () => '# Changelog\n' + CHANGELOG.map(r => `\n## ${r.v} - ${r.date}\n\n` + r.changes.map(c => `- **${c.t}**: ${c.text}${c.cause ? ` (${c.cause})` : ''}`).join('\n')).join('\n') + '\n';
+        const unread = () => { const u = store.get('diff-seen-version') !== APP_VERSION; ['#open-settings', '[data-category="about"]', '#changelog-label'].forEach(s => $(s).classList.toggle('dot', u)); };
+        function renderLog() {
+            const q = $('#changelog-search').value.toLowerCase();
+            $('#changelog-list').replaceChildren(...CHANGELOG.map((r, n) => {
+                const items = r.changes.filter(c => (filter === 'All' || c.t === filter.toLowerCase()) && (c.text + ' ' + (c.cause || '')).toLowerCase().includes(q));
+                if (!items.length) return '';
+                const d = el('details', { open: n === 0 }), ul = el('ul');
+                d.append(el('summary', { textContent: `v${r.v} · ${r.date}` }), ul);
+                items.forEach(c => { const li = el('li'); li.append(el('span', { className: 'tag ' + (c.t === 'fixed' ? 'fixed' : ''), textContent: c.t }), c.text); if (c.cause) li.append(el('small', { textContent: c.cause })); ul.append(li); });
+                return d;
+            }));
+        }
+        ['All', 'Added', 'Changed', 'Fixed', 'Removed'].forEach(f => {
+            const b = el('button', { type: 'button', className: 'btn', textContent: f }); b.setAttribute('aria-pressed', String(f === filter));
+            b.addEventListener('click', () => { filter = f; [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderLog(); });
+            $('#changelog-filters').append(b);
+        });
+        $('#changelog-search').addEventListener('input', renderLog);
+        $('#changelog-copy').addEventListener('click', () => navigator.clipboard.writeText(markdown()).then(() => showToast('Copied.', 'success'), () => showToast('Copy failed.', 'error')));
+        $('#changelog-download').addEventListener('click', () => download('CHANGELOG.md', markdown()));
+        function route() {
+            const open = location.hash === '#changelog';
+            document.querySelectorAll('.container > :not(header):not(footer)').forEach(n => {
+                if (n.id === 'changelogPage') n.hidden = !open; else n.style.display = open ? 'none' : '';
+            });
+            $('#open-settings').hidden = open;
+            if (open) { store.set('diff-seen-version', APP_VERSION); unread(); renderLog(); }
+        }
+        $('#changelog-open').addEventListener('click', () => { dialog.close(); location.hash = 'changelog'; });
+        $('#changelog-back').addEventListener('click', () => { window.history.pushState(null, '', location.pathname + location.search); route(); });
+        addEventListener('hashchange', route);
+        addEventListener('popstate', route);
+
+        $('#app-version').textContent = 'v' + APP_VERSION;
+        syncControls(); apply(); unread(); route();
+        window.defaultView = () => prefs.view;
+    })();
+    </script>
+    <script>
+    /* BUILD STAMP: on EVERY code change set BUILD_STAMP to the current local time (YYYY-MM-DD HH:MM:SS).
+       If no clock is available set BUILD_STAMP = 'unknown' and increment BUILD_VERSION; with a clock set BUILD_VERSION = null. */
+    const BUILD_STAMP   = '2026-12-03 14:11:59'; // BUILD_STAMP
+    const BUILD_VERSION = null; // BUILD_VERSION
+    const BUILD_NOTE    = 'AI had no clock access — version bumped.';
+    document.getElementById('build').textContent = BUILD_STAMP !== 'unknown'
+        ? 'Build ' + BUILD_STAMP
+        : 'Build unknown · v' + BUILD_VERSION + ' (' + BUILD_NOTE + ')';
     </script>
 </body>
 </html>
